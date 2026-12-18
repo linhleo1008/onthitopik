@@ -261,7 +261,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 <section data-v="tong-quan">
   <div class="hello">
     <h1>Ôn TOPIK II<br>mỗi ngày một chút</h1>
-    <p class="mute">Chọn phần muốn ôn bên dưới, hoặc dùng menu luôn hiện ở cạnh màn hình. Tiến độ được lưu trên trình duyệt của bạn.</p>
+    <p class="mute">Chọn phần muốn ôn bên dưới, hoặc dùng menu luôn hiện ở cạnh màn hình. Tiến độ được lưu trên trình duyệt của bạn; dùng mục Sao lưu để chuyển sang máy khác.</p>
   </div>
   <div class="tiles" id="tiles"></div>
   <div id="aslot"></div>
@@ -275,6 +275,16 @@ th{font-size:14px;color:var(--mute);font-weight:600}
     <div>
       <h2>Tiến độ</h2>
       <div class="box" id="prog"></div>
+      <div class="box" id="backup" style="margin-top:18px;background:var(--sky)">
+        <h3>Sao lưu tiến độ</h3>
+        <p class="small">Tiến độ chỉ lưu trên trình duyệt này. Muốn học tiếp trên máy khác, hoặc trước khi xóa dữ liệu trình duyệt: tạo mã sao lưu, gửi mã đó cho chính mình (tin nhắn, ghi chú), rồi dán vào ô khôi phục trên máy mới.</p>
+        <div class="row"><button class="pri" id="bmake">Tạo mã sao lưu</button><span class="small" id="bmsg"></span></div>
+        <textarea id="bcode" readonly aria-label="Mã sao lưu" style="min-height:90px;margin-top:10px;display:none;font-family:ui-monospace,monospace;font-size:13px"></textarea>
+        <h3 style="margin-top:18px">Khôi phục</h3>
+        <textarea id="bin" placeholder="Dán mã sao lưu vào đây" aria-label="Dán mã sao lưu" style="min-height:90px;font-family:ui-monospace,monospace;font-size:13px"></textarea>
+        <div class="row" style="margin-top:10px"><button id="bload">Khôi phục tiến độ</button></div>
+        <div id="bconf" class="small" style="margin-top:10px"></div>
+      </div>
       <div class="box" style="margin-top:18px">
         <h3>Cách ôn khi đã nghỉ lâu</h3>
         <ol style="margin:0;padding-left:20px">
@@ -867,6 +877,30 @@ function calc(){
   renderProg();
 }
 ['s1','s2','s3'].forEach(i=>{$(i).value=S.sc[i]||'';$(i).addEventListener('input',calc)});
+
+/* ---------- backup ---------- */
+const enc=o=>'TOPIK1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=s=>{s=s.trim().replace(/\s+/g,'');if(!s.startsWith('TOPIK1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(s.slice(7)))));if(!o||typeof o!=='object'||Array.isArray(o))throw 0;return o};
+$('bmake').addEventListener('click',async()=>{
+  const c=enc(S),ta=$('bcode');ta.value=c;ta.style.display='block';ta.select();
+  try{await navigator.clipboard.writeText(c);$('bmsg').textContent='Đã sao chép mã. Dán vào tin nhắn gửi cho chính mình.'}catch(e){$('bmsg').textContent='Mã ở ô bên dưới: bôi đen và sao chép.'}
+});
+$('bload').addEventListener('click',()=>{
+  let o;try{o=dec($('bin').value)}catch(e){$('bconf').innerHTML='<span style="color:var(--bad)">Mã không hợp lệ. Hãy dán đúng toàn bộ mã, bắt đầu bằng TOPIK1:</span>';return}
+  const n=Object.keys(o.known||{}).length,p=Object.keys(o.plan||{}).length;
+  $('bconf').innerHTML='Mã có '+n+' từ đã nhớ và '+p+' ngày đã ôn. Tiến độ hiện tại trên máy này sẽ bị thay thế.<div class="row" style="margin-top:8px"><button class="acc" id="byes">Thay thế</button><button id="bno">Hủy</button></div>';
+  $('bconf').dataset.code=$('bin').value;
+});
+$('bconf').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='bno'){$('bconf').innerHTML='';return}
+  if(b.id!=='byes')return;
+  const o=dec($('bconf').dataset.code);
+  S=o;S.known=S.known||{};S.gk=S.gk||{};S.plan=S.plan||{};S.drafts=S.drafts||{};S.sc=S.sc||{};save();
+  examIn.value=S.exam||'2027-01-17';['s1','s2','s3'].forEach(i=>$(i).value=S.sc[i]||'');
+  renderPlan();renderVocab();renderGrammar();setW();calc();renderProg();
+  $('bin').value='';$('bconf').innerHTML='<span style="color:var(--ok);font-weight:600">Đã khôi phục tiến độ.</span>';
+});
 
 /* ---------- routing ---------- */
 const VIEWS=['tong-quan','tu-vung','ngu-phap','doc','nghe','viet','ky-thi'];
