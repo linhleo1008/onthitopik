@@ -67,6 +67,7 @@ input[type=checkbox]{min-height:0;width:22px;height:22px;accent-color:var(--pri)
 #nav{display:flex;flex-direction:column;gap:6px}
 #nav a{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;border-radius:16px;color:var(--mute);text-decoration:none;font-weight:600}
 #nav a:hover{background:var(--pri2);color:var(--ink)}
+#nav a.bk{background:var(--sky);color:var(--ink);margin-bottom:6px}
 #nav a.on{background:var(--pri);color:#fff;box-shadow:0 8px 18px -8px var(--pri)}
 .side .foot{margin-top:auto;background:var(--pri2);border-radius:18px;padding:14px 16px;font-size:14px}
 .side .foot b{font-size:26px;display:block;line-height:1.1;color:var(--pri)}
@@ -85,10 +86,16 @@ section[data-v]>*+*{margin-top:22px}
  .app{grid-template-columns:minmax(0,1fr);padding:0 16px calc(96px + env(safe-area-inset-bottom,0px));gap:16px}
  main{grid-column:1}
  .topbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:6;background:var(--bg);padding:12px 0}
- .topbar .logo{padding:0}
- .pill{background:var(--pri);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
+ .topbar .logo{padding:0;font-size:17px;white-space:nowrap;gap:8px}
+ .topbar .logo b{width:34px;height:34px;font-size:17px;border-radius:12px}
+ .topbar .row{flex-wrap:nowrap}
+ .pill{white-space:nowrap}
+ .pill{background:var(--pri);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700}
  .side{position:fixed;z-index:8;left:0;right:0;bottom:0;top:auto;height:auto;border-radius:22px 22px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px -10px rgba(40,30,90,.3)}
- .side .logo,.side .foot{display:none}
+ .side .logo,.side .foot,#nav a.bk{display:none}
+ .tb{min-height:40px;padding:0 12px;white-space:nowrap;font-size:14px;gap:6px}
+ .tb svg.i{width:18px;height:18px}
+ body[data-v=sao-luu] .tb{background:var(--pri);color:#fff;border-color:var(--pri)}
  #nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:2px}
  #nav a{flex:1 1 0;flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:4px 4px;font-size:13px;border-radius:14px;text-align:center;line-height:1.15}
  #nav a span{white-space:normal}
@@ -216,6 +223,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1 0 9.5"/><path d="M12 12v8M9 15l3-3 3 3"/></symbol>
  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -223,6 +231,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
   <div class="side">
     <div class="logo"><b>한</b><div>Ôn TOPIK II<small>Tự học miễn phí</small></div></div>
     <nav id="nav" aria-label="Menu chính">
+      <a href="#sao-luu" class="bk"><svg class="i"><use href="#i-save"/></svg><span>Sao lưu</span></a>
       <a href="#tong-quan"><svg class="i"><use href="#i-home"/></svg><span>Tổng quan</span></a>
       <a href="#tu-vung"><svg class="i"><use href="#i-card"/></svg><span>Từ vựng</span></a>
       <a href="#ngu-phap"><svg class="i"><use href="#i-book"/></svg><span>Ngữ pháp</span></a>
@@ -254,14 +263,14 @@ th{font-size:14px;color:var(--mute);font-weight:600}
   <main>
     <div class="topbar">
       <div class="logo"><b>한</b><div>Ôn TOPIK II</div></div>
-      <span class="pill" id="dmini">D-–</span>
+      <div class="row" style="gap:8px"><a class="btn tb" href="#sao-luu"><svg class="i"><use href="#i-save"/></svg>Sao lưu</a><span class="pill" id="dmini">D-–</span></div>
     </div>
 
 <!-- HOME -->
 <section data-v="tong-quan">
   <div class="hello">
     <h1>Ôn TOPIK II<br>mỗi ngày một chút</h1>
-    <p class="mute">Chọn phần muốn ôn bên dưới, hoặc dùng menu luôn hiện ở cạnh màn hình. Tiến độ được lưu trên trình duyệt của bạn; dùng mục Sao lưu để chuyển sang máy khác.</p>
+    <p class="mute">Chọn phần muốn ôn bên dưới, hoặc dùng menu luôn hiện ở cạnh màn hình. Tiến độ được lưu trên trình duyệt của bạn; bấm Sao lưu để chuyển sang máy khác.</p>
   </div>
   <div class="tiles" id="tiles"></div>
   <div id="aslot"></div>
@@ -275,16 +284,6 @@ th{font-size:14px;color:var(--mute);font-weight:600}
     <div>
       <h2>Tiến độ</h2>
       <div class="box" id="prog"></div>
-      <div class="box" id="backup" style="margin-top:18px;background:var(--sky)">
-        <h3>Sao lưu tiến độ</h3>
-        <p class="small">Tiến độ chỉ lưu trên trình duyệt này. Muốn học tiếp trên máy khác, hoặc trước khi xóa dữ liệu trình duyệt: tạo mã sao lưu, gửi mã đó cho chính mình (tin nhắn, ghi chú), rồi dán vào ô khôi phục trên máy mới.</p>
-        <div class="row"><button class="pri" id="bmake">Tạo mã sao lưu</button><span class="small" id="bmsg"></span></div>
-        <textarea id="bcode" readonly aria-label="Mã sao lưu" style="min-height:90px;margin-top:10px;display:none;font-family:ui-monospace,monospace;font-size:13px"></textarea>
-        <h3 style="margin-top:18px">Khôi phục</h3>
-        <textarea id="bin" placeholder="Dán mã sao lưu vào đây" aria-label="Dán mã sao lưu" style="min-height:90px;font-family:ui-monospace,monospace;font-size:13px"></textarea>
-        <div class="row" style="margin-top:10px"><button id="bload">Khôi phục tiến độ</button></div>
-        <div id="bconf" class="small" style="margin-top:10px"></div>
-      </div>
       <div class="box" style="margin-top:18px">
         <h3>Cách ôn khi đã nghỉ lâu</h3>
         <ol style="margin:0;padding-left:20px">
@@ -296,6 +295,23 @@ th{font-size:14px;color:var(--mute);font-weight:600}
       </div>
     </div>
   </div>
+</section>
+
+<!-- BACKUP -->
+<section data-v="sao-luu">
+  <div>
+    <h1>Sao lưu tiến độ</h1>
+    <p class="mute">Chuyển tiến độ sang máy khác, hoặc giữ một bản phòng khi trình duyệt bị xóa dữ liệu.</p>
+  </div>
+      <div class="box" id="backup" style="background:var(--sky);max-width:720px">
+                <p class="small">Tiến độ chỉ lưu trên trình duyệt này. Muốn học tiếp trên máy khác, hoặc trước khi xóa dữ liệu trình duyệt: tạo mã sao lưu, gửi mã đó cho chính mình (tin nhắn, ghi chú), rồi dán vào ô khôi phục trên máy mới.</p>
+        <div class="row"><button class="pri" id="bmake">Tạo mã sao lưu</button><span class="small" id="bmsg"></span></div>
+        <textarea id="bcode" readonly aria-label="Mã sao lưu" style="min-height:90px;margin-top:10px;display:none;font-family:ui-monospace,monospace;font-size:13px"></textarea>
+        <h3 style="margin-top:18px">Khôi phục</h3>
+        <textarea id="bin" placeholder="Dán mã sao lưu vào đây" aria-label="Dán mã sao lưu" style="min-height:90px;font-family:ui-monospace,monospace;font-size:13px"></textarea>
+        <div class="row" style="margin-top:10px"><button id="bload">Khôi phục tiến độ</button></div>
+        <div id="bconf" class="small" style="margin-top:10px"></div>
+      </div>
 </section>
 
 <!-- VOCAB -->
@@ -903,7 +919,7 @@ $('bconf').addEventListener('click',e=>{
 });
 
 /* ---------- routing ---------- */
-const VIEWS=['tong-quan','tu-vung','ngu-phap','doc','nghe','viet','ky-thi'];
+const VIEWS=['sao-luu','tong-quan','tu-vung','ngu-phap','doc','nghe','viet','ky-thi'];
 function route(){
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'tong-quan';
   document.body.dataset.v=v;
