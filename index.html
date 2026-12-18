@@ -434,7 +434,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
       <h3>Luyện viết có bấm giờ</h3>
       <select id="wp" style="width:100%;margin-bottom:12px"></select>
       <div id="wprompt" style="background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:12px"></div>
-      <details id="wans" style="margin-bottom:12px;background:var(--sun);border-radius:16px;padding:12px 16px"><summary style="cursor:pointer;font-weight:700;min-height:28px">Xem bài mẫu (nên viết xong rồi mới xem)</summary><div id="wanst" class="ko" style="margin-top:10px;line-height:1.9;white-space:pre-line"></div><p class="small mute" id="wansn" style="margin:8px 0 0"></p></details>
+      <details id="wans" style="margin-bottom:12px;background:var(--sun);border-radius:16px;padding:12px 16px"><summary style="cursor:pointer;font-weight:700;min-height:28px" id="wanss">Xem bài mẫu (nên viết xong rồi mới xem)</summary><div id="wanst" class="ko" style="margin-top:10px;line-height:1.9;white-space:pre-line"></div><p class="small mute" id="wansn" style="margin:8px 0 0"></p></details>
       <div class="row sb" style="margin-bottom:10px">
         <div class="timer" id="wt">30:00</div>
         <div class="row"><button class="pri" id="wstart">Bắt đầu</button><button id="wreset">Đặt lại</button></div>
@@ -587,7 +587,7 @@ function renderProg(){
   let cnt=0;
   $('week').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map((n,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const y=!!S.plan[key(d)];if(y)cnt++;const now=key(d)===key(t);return'<div class="'+(y?'y':'')+(now?' n':'')+'"><i style="height:'+(y?100:30)+'%"></i>'+n+'</div>'}).join('');
   $('wkdone').textContent=cnt+'/7 ngày';
-  const T=[['tu-vung','t-pink','card','Từ vựng','어휘',kn+' / '+VALL.length+' từ đã nhớ'],['ngu-phap','t-peach','book','Ngữ pháp','문법',gk+' / '+GR.length+' mẫu đã học'],['doc','t-lav','read','Đọc · trắc nghiệm','읽기',QZ.length+' câu · đúng '+Math.min(qok,QZ.length)],['nghe','t-mint','ear','Nghe · chọn đáp án','듣기',DLG.length+' hội thoại · '+DIC.length+' câu'],['viet','t-sun','pen','Viết 51–54','쓰기',WP.length+' đề có bài mẫu · '+dr+' nháp'],['ky-thi','t-sky','clock','Kỳ thi · tính điểm','시험','Đồng hồ đề, cấp độ']];
+  const T=[['tu-vung','t-pink','card','Từ vựng','어휘',kn+' / '+VALL.length+' từ đã nhớ'],['ngu-phap','t-peach','book','Ngữ pháp','문법',gk+' / '+GR.length+' mẫu đã học'],['doc','t-lav','read','Đọc · trắc nghiệm','읽기',QZ.length+' câu · đúng '+Math.min(qok,QZ.length)],['nghe','t-mint','ear','Nghe · chọn đáp án','듣기',DLG.length+' hội thoại · '+DIC.length+' câu'],['viet','t-sun','pen','Viết 51–54','쓰기',WP.length+' đề có đáp án · '+dr+' nháp'],['ky-thi','t-sky','clock','Kỳ thi · tính điểm','시험','Đồng hồ đề, cấp độ']];
   $('tiles').innerHTML=T.map(x=>'<a class="tile '+x[1]+'" href="#'+x[0]+'"><div class="top"><span class="ic">'+ic(x[2])+'</span><span class="tg ko">'+x[4]+'</span></div><h3>'+x[3]+'</h3><div class="row sb"><span class="m">'+x[5]+'</span>'+ic('arrow')+'</div></a>').join('')
    +'<div class="tile t-err"><div class="top"><span class="ic">'+ic('redo')+'</span><span class="tg">'+(wq+wl)+' câu</span></div><h3>Sổ lỗi sai</h3><div class="row" style="gap:6px"><button class="chip" data-w="q"'+(wq?'':' disabled')+'>Đọc · '+wq+'</button><button class="chip" data-w="l"'+(wl?'':' disabled')+'>Nghe · '+wl+'</button></div></div>';
 }
@@ -737,30 +737,36 @@ $('lopts').addEventListener('click',e=>{
 $('lexp').addEventListener('click',e=>{if(e.target.closest('#lnext')){li++;renderL()}});
 
 /* ---------- writing ---------- */
-$('wp').innerHTML=WP.map((w,i)=>'<option value="'+i+'">'+w.n+'</option>').join('');
+$('wp').innerHTML=[51,52,53,54].map(k=>'<optgroup label="Câu '+k+'">'+WP.map((w,i)=>[w,i]).filter(([w])=>w.k===k).map(([w,i])=>'<option value="'+i+'">'+w.n+'</option>').join('')+'</optgroup>').join('');
 $('p53').innerHTML=P53.map(x=>'<div>'+x+'</div>').join('');
 $('p54').innerHTML=P54.map(x=>'<div>'+x+'</div>').join('');
 $('conv').innerHTML=CONV.map(r=>'<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td></tr>').join('');
 let wsec=0,wrun=null,wtot=0;
 const fmt=s=>pad(Math.floor(Math.max(0,s)/60))+':'+pad(Math.max(0,s)%60);
+const WCFG={51:{t:7,r:null,m:'Viết 1 câu cho mỗi chỗ trống · gợi ý 7 phút'},52:{t:7,r:null,m:'Viết 1 câu cho mỗi chỗ trống, đuôi -다 · gợi ý 7 phút'},53:{t:15,r:[200,300],m:'Mục tiêu 200–300 chữ · gợi ý 15 phút'},54:{t:35,r:[600,700],m:'Mục tiêu 600–700 chữ · gợi ý 35 phút'}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setW(){
-  const w=WP[+$('wp').value];
-  $('wprompt').innerHTML='<p class="ko" style="font-weight:700;margin-top:0">'+w.p+'</p><ul class="ko" style="margin-bottom:0">'+w.d.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(w.f?'<p class="small mute" style="margin:6px 0 0">'+w.f+'</p>':'');
-  wtot=w.k===53?15*60:35*60;wsec=wtot;clearInterval(wrun);wrun=null;$('wstart').textContent='Bắt đầu';$('wt').textContent=fmt(wsec);
-  $('wans').open=false;$('wanst').textContent=w.a||'';$('wansn').textContent=w.a?('Bài mẫu do trang tự soạn, khoảng '+w.a.replace(/\n/g,'').length+' chữ. Học cách triển khai ý và câu nối, không cần học thuộc nguyên văn.'):'';
+  const w=WP[+$('wp').value],c=WCFG[w.k];
+  $('wprompt').innerHTML='<p class="ko" style="font-weight:700;margin-top:0">'+esc(w.p)+'</p>'+(w.x?'<div class="ko" style="white-space:pre-line;background:var(--card);border-radius:12px;padding:12px 14px;line-height:1.9">'+esc(w.x)+'</div>':'')+(w.d.length?'<ul class="ko" style="margin-bottom:0">'+w.d.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(w.f?'<p class="small mute" style="margin:6px 0 0">'+w.f+'</p>':'');
+  wtot=c.t*60;wsec=wtot;clearInterval(wrun);wrun=null;$('wstart').textContent='Bắt đầu';$('wt').textContent=fmt(wsec);
+  $('wans').open=false;$('wanst').textContent=w.a||'';
+  $('wanss').textContent=w.o?'Xem dàn ý gợi ý (nên viết xong rồi mới xem)':w.k<53?'Xem đáp án gợi ý':'Xem bài mẫu (nên viết xong rồi mới xem)';
+  $('wansn').textContent=w.o?'Dàn ý do trang tự soạn: dựa vào đây để tự viết thành bài 600–700 chữ.':w.k<53?'Đáp án tham khảo do trang tự soạn; câu khác nghĩa tương tự vẫn được điểm.':('Bài mẫu do trang tự soạn, khoảng '+w.a.replace(/\n/g,'').length+' chữ. Học cách triển khai ý và câu nối, không cần học thuộc nguyên văn.');
   $('wtext').value=S.drafts[w.n]||'';
-  $('wrange').textContent=w.k===53?'Mục tiêu 200–300 chữ · gợi ý 15 phút':'Mục tiêu 600–700 chữ · gợi ý 35 phút';
+  $('wtext').style.minHeight=w.k<53?'140px':'340px';
+  $('wrange').textContent=c.m;
   countW();
 }
 function countW(){
-  const w=WP[+$('wp').value],t=$('wtext').value,n=t.replace(/\n/g,'').length,[lo,hi]=w.k===53?[200,300]:[600,700];
+  const w=WP[+$('wp').value],c=WCFG[w.k],t=$('wtext').value,n=t.replace(/\n/g,'').length;
   $('wcount').textContent=n+' chữ';
-  const bar=$('wbar');bar.style.width=Math.min(100,n/hi*100)+'%';bar.style.background=n>hi?'var(--bad)':n>=lo?'var(--ok)':'var(--pri)';
+  const bar=$('wbar');
+  if(c.r){const[lo,hi]=c.r;bar.parentElement.style.display='';bar.style.width=Math.min(100,n/hi*100)+'%';bar.style.background=n>hi?'var(--bad)':n>=lo?'var(--ok)':'var(--pri)'}else bar.parentElement.style.display='none';
   const warn=[];
-  if(/(요|니다)[.?!]?(\s|$)/m.test(t))warn.push('Có đuôi -요/-습니다: đổi sang văn viết -ㄴ/는다.');
+  if(w.k!==51&&/(요|니다)[.?!]?(\s|$)/m.test(t))warn.push('Có đuôi -요/-습니다: câu '+w.k+' phải dùng văn viết -ㄴ/는다.');
   const col=['근데','너무','진짜','되게','엄청','제일','저는'].filter(x=>t.includes(x));
-  if(col.length)warn.push('Từ nên tránh trong văn viết: '+col.join(', ')+'.');
-  if(n>hi)warn.push('Vượt quá '+hi+' chữ, có thể bị trừ điểm.');
+  if(w.k>51&&col.length)warn.push('Từ nên tránh trong văn viết: '+col.join(', ')+'.');
+  if(c.r&&n>c.r[1])warn.push('Vượt quá '+c.r[1]+' chữ, có thể bị trừ điểm.');
   $('wwarn').innerHTML=warn.map(x=>'<div>• '+x+'</div>').join('');
 }
 $('wp').addEventListener('change',setW);
