@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ôn thi TOPIK II</title>
-<meta name="claude:search" content="Trang tự ôn thi TOPIK II cho người Việt: đếm ngược ngày thi, lịch ôn theo ngày, thẻ từ vựng có phát âm, ngữ pháp trung–cao cấp theo nhóm, trắc nghiệm kiểu đề đọc, nghe chọn đáp án và luyện viết câu 51–54 có bấm giờ, đếm chữ. Giao diện kiểu bảng điều khiển học online: menu biểu tượng cố định, thẻ màu pastel hồng, cam, tím, xanh bạc hà. Giống một ứng dụng học tiếng Hàn kết hợp flashcard kiểu Anki.">
+<meta name="claude:search" content="Trang tự ôn thi TOPIK II cho người Việt: đếm ngược ngày thi, lịch ôn theo ngày, thẻ từ vựng có phát âm, ngữ pháp trung–cao cấp theo nhóm, trắc nghiệm kiểu đề đọc, nghe chọn đáp án và luyện viết câu 51–54 có bấm giờ, đếm chữ và bài mẫu, sổ lỗi sai tự động. Giao diện kiểu bảng điều khiển học online: menu biểu tượng cố định, thẻ màu pastel hồng, cam, tím, xanh bạc hà. Giống một ứng dụng học tiếng Hàn kết hợp flashcard kiểu Anki.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -115,7 +115,10 @@ section[data-v]>*+*{margin-top:22px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .tg{background:rgba(255,255,255,.1)}}
 .tile h3{font-size:21px;margin:auto 0 0}
 .tile .m{font-size:14px;color:var(--mute)}
-@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:128px;padding:14px;border-radius:18px}.tile h3{font-size:16px}.tile .m{font-size:13px}.tile .row svg{display:none}.tile .tg{display:none}.tile .ic{width:36px;height:36px}}
+@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:128px;padding:14px;border-radius:18px}.tile h3{font-size:16px}.tile .m{font-size:13px}.tile .row svg{display:none}.tile .tg{display:none}.t-err .row{flex-direction:column;align-items:stretch}.tile .ic{width:36px;height:36px}}
+.t-err{background:var(--card);box-shadow:inset 0 0 0 2px var(--coral),var(--shadow)}
+.t-err .chip{min-height:38px}
+.t-err .chip:disabled{opacity:.5;cursor:default}
 .t-pink{background:var(--pink)}.t-peach{background:var(--peach)}.t-lav{background:var(--lav)}.t-mint{background:var(--mint)}.t-sun{background:var(--sun)}.t-sky{background:var(--sky)}
 
 /* aside cards */
@@ -199,7 +202,7 @@ textarea{width:100%;min-height:340px;line-height:1.8;font-family:"Noto Sans KR",
 .phr div{padding:9px 14px;border-radius:14px;background:var(--card);font-family:"Noto Sans KR",sans-serif;box-shadow:var(--shadow);font-size:15px}
 .qt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 .qt div{border-radius:var(--r);padding:18px}
-.qt b{font-size:28px;display:block;line-height:1.1}
+.qt>div>b{font-size:28px;display:block;line-height:1.1}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
 th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -224,6 +227,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
  <symbol id="i-save" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4 4 0 0 1 0 9.5"/><path d="M12 12v8M9 15l3-3 3 3"/></symbol>
+ <symbol id="i-redo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M12 8v4l3 2"/></symbol>
  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
@@ -379,7 +383,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 <section data-v="nghe">
   <div>
     <h1>Nghe · chọn đáp án</h1>
-    <p class="mute">Bấm Nghe, máy đọc một câu tiếng Hàn. Chọn câu bạn vừa nghe, hoặc chọn nghĩa đúng của câu. Bật chế độ thi để chỉ được nghe một lần như đề thật.</p>
+    <p class="mute">Hội thoại hai người như đề thi (giọng nữ cao, giọng nam trầm), hoặc luyện câu ngắn. Bật chế độ thi để chỉ được nghe một lần. Câu sai tự lưu vào sổ lỗi sai.</p>
   </div>
   <div class="grid g2" style="align-items:start">
     <div class="box" style="background:var(--mint)">
@@ -430,6 +434,7 @@ th{font-size:14px;color:var(--mute);font-weight:600}
       <h3>Luyện viết có bấm giờ</h3>
       <select id="wp" style="width:100%;margin-bottom:12px"></select>
       <div id="wprompt" style="background:var(--bg);border-radius:16px;padding:14px 16px;margin-bottom:12px"></div>
+      <details id="wans" style="margin-bottom:12px;background:var(--sun);border-radius:16px;padding:12px 16px"><summary style="cursor:pointer;font-weight:700;min-height:28px">Xem bài mẫu (nên viết xong rồi mới xem)</summary><div id="wanst" class="ko" style="margin-top:10px;line-height:1.9;white-space:pre-line"></div><p class="small mute" id="wansn" style="margin:8px 0 0"></p></details>
       <div class="row sb" style="margin-bottom:10px">
         <div class="timer" id="wt">30:00</div>
         <div class="row"><button class="pri" id="wstart">Bắt đầu</button><button id="wreset">Đặt lại</button></div>
@@ -511,148 +516,17 @@ th{font-size:14px;color:var(--mute);font-weight:600}
   </main>
 </div>
 
+<script src="content.js"></script>
 <script>
 {
 const K='topik2-v1';
 let S={};
 try{S=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){S={}}
-S.known=S.known||{};S.gk=S.gk||{};S.plan=S.plan||{};S.drafts=S.drafts||{};S.sc=S.sc||{};
+const fixS=()=>{for(const k of['known','gk','plan','drafts','sc','wq','wl','qok','lok'])if(!S[k]||typeof S[k]!=='object')S[k]={}};fixS();
+const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.codePointAt(0))>>>0;return h.toString(36)};
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const $=i=>document.getElementById(i);
 const ic=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
-
-const VOC={
-'Xã hội':[['저출산','tỷ lệ sinh thấp'],['고령화','già hóa (dân số)'],['인구','dân số'],['불평등','bất bình đẳng'],['차별','sự phân biệt đối xử'],['복지','phúc lợi'],['갈등','mâu thuẫn, xung đột'],['여론','dư luận'],['제도','chế độ, hệ thống'],['정책','chính sách'],['시행하다','thi hành, triển khai'],['규제','sự quản lý, hạn chế bằng quy định'],['1인 가구','hộ gia đình một người'],['세대','thế hệ']],
-'Kinh tế':[['소비','tiêu dùng'],['소비자','người tiêu dùng'],['물가','vật giá'],['경기 침체','suy thoái kinh tế'],['수입','thu nhập; nhập khẩu'],['수출','xuất khẩu'],['투자','đầu tư'],['매출','doanh thu'],['이익','lợi nhuận, lợi ích'],['손해','thiệt hại, lỗ'],['비용','chi phí'],['절약하다','tiết kiệm'],['공급','cung (cung cấp)'],['수요','cầu (nhu cầu)']],
-'Môi trường':[['오염','ô nhiễm'],['기후 변화','biến đổi khí hậu'],['지구 온난화','trái đất nóng lên'],['배출하다','thải ra'],['재활용','tái chế'],['일회용품','đồ dùng một lần'],['멸종','tuyệt chủng'],['자원','tài nguyên'],['보호하다','bảo vệ'],['친환경','thân thiện môi trường']],
-'Khoa học':[['개발하다','phát triển, chế tạo'],['발명','phát minh'],['인공지능','trí tuệ nhân tạo'],['연구','nghiên cứu'],['실험','thí nghiệm'],['효과','hiệu quả'],['부작용','tác dụng phụ'],['정보','thông tin'],['활용하다','tận dụng, ứng dụng'],['발달','sự phát triển']],
-'Công việc':[['능력','năng lực'],['경쟁','cạnh tranh'],['취업','có được việc làm'],['채용','tuyển dụng'],['지원하다','ứng tuyển; hỗ trợ'],['업무','công việc, nghiệp vụ'],['성과','thành quả'],['승진','thăng chức'],['퇴직','nghỉ việc, nghỉ hưu'],['경력','kinh nghiệm làm việc'],['자격증','chứng chỉ'],['성적','thành tích, điểm số']],
-'Sức khỏe':[['증상','triệu chứng'],['질병','bệnh tật'],['예방하다','phòng ngừa'],['치료','điều trị'],['면역력','sức đề kháng'],['스트레스를 해소하다','giải tỏa căng thẳng'],['수면','giấc ngủ'],['섭취하다','hấp thụ, ăn uống vào']],
-'Văn hóa':[['전통','truyền thống'],['공연','buổi biểu diễn'],['전시회','triển lãm'],['작품','tác phẩm'],['관객','khán giả'],['문화재','di sản văn hóa'],['유행','sự thịnh hành, mốt']],
-'Cảm xúc – thái độ':[['실망하다','thất vọng'],['후회하다','hối hận'],['만족하다','hài lòng'],['당황하다','bối rối, luống cuống'],['부담스럽다','thấy áp lực, ngại'],['감동하다','cảm động'],['아쉽다','tiếc nuối'],['서운하다','chạnh lòng'],['긍정적','tích cực'],['부정적','tiêu cực'],['비판하다','phê phán'],['강조하다','nhấn mạnh'],['주장하다','khẳng định, chủ trương'],['우려하다','lo ngại']],
-'Động từ hay gặp':[['증가하다','tăng'],['감소하다','giảm'],['차지하다','chiếm'],['유지하다','duy trì'],['향상되다','được nâng cao'],['해결하다','giải quyết'],['극복하다','vượt qua, khắc phục'],['겪다','trải qua (khó khăn)'],['영향을 미치다','gây ảnh hưởng'],['제시하다','đưa ra (ý kiến, giải pháp)'],['마련하다','chuẩn bị, xây dựng (biện pháp)'],['비롯되다','bắt nguồn từ'],['의존하다','phụ thuộc'],['줄이다','giảm bớt'],['늘리다','tăng thêm']],
-'Phó từ':[['점차','dần dần'],['급격히','một cách đột ngột'],['꾸준히','đều đặn, bền bỉ'],['오히려','trái lại'],['반드시','nhất định'],['비록','mặc dù (비록 -지만)'],['결코','tuyệt nhiên không (+ phủ định)'],['차라리','thà'],['마침','vừa đúng lúc'],['게다가','hơn nữa'],['따라서','do đó'],['즉','tức là'],['당분간','tạm thời, trong thời gian tới']]
-};
-const VALL=[];Object.entries(VOC).forEach(([t,a])=>a.forEach(([k,v])=>VALL.push({t,k,v})));
-
-const GR=[
-['Nguyên nhân','-는 바람에','Vì (việc bất ngờ) nên…, kết quả thường không mong muốn','버스를 놓치는 바람에 회의에 늦었다.','Vì lỡ xe buýt nên tôi trễ họp.','Vế sau ở quá khứ; không dùng với mệnh lệnh, rủ rê.'],
-['Nguyên nhân','-(으)ㄴ/는 탓에','Tại vì… (đổ lỗi, kết quả xấu)','날씨가 추운 탓에 손님이 크게 줄었다.','Tại trời lạnh nên khách giảm hẳn.',''],
-['Nguyên nhân','-(으)ㄴ 덕분에','Nhờ… (kết quả tốt)','선배가 도와준 덕분에 일을 일찍 끝냈다.','Nhờ tiền bối giúp nên tôi xong việc sớm.','Đối lập với 탓에.'],
-['Nguyên nhân','-느라고','Vì mải làm… nên (không làm được việc khác)','발표 준비를 하느라고 잠을 못 잤다.','Vì mải chuẩn bị thuyết trình nên không ngủ được.','Hai vế cùng chủ ngữ; không gắn -았/었 trước -느라고.'],
-['Nguyên nhân','-는 통에','Vì (tình huống ồn ào, lộn xộn) nên…','아이들이 떠드는 통에 집중할 수가 없었다.','Vì bọn trẻ làm ồn nên không thể tập trung.',''],
-['Nguyên nhân','-길래','Vì thấy… nên (văn nói)','날씨가 좋길래 공원에 나갔다.','Thấy trời đẹp nên tôi ra công viên.','Vế sau là hành động của người nói.'],
-['Nguyên nhân','-(으)ㄴ/는 만큼','Vì… nên (tương xứng); bằng mức','중요한 시험인 만큼 철저히 준비해야 한다.','Vì là kỳ thi quan trọng nên phải chuẩn bị kỹ.',''],
-['Nguyên nhân','-(으)로 인해','Do, bởi (văn viết)','기후 변화로 인해 폭우가 잦아지고 있다.','Do biến đổi khí hậu, mưa lớn ngày càng thường xuyên.',''],
-['Mục đích – dự định','-기 위해(서)','Để, nhằm','건강을 지키기 위해 매일 달린다.','Để giữ sức khỏe, tôi chạy mỗi ngày.',''],
-['Mục đích – dự định','-고자','Nhằm, để (trang trọng)','문제를 해결하고자 회의를 열었다.','Đã mở cuộc họp nhằm giải quyết vấn đề.',''],
-['Mục đích – dự định','-도록','Để (cho)…; đến mức','늦지 않도록 일찍 출발하세요.','Hãy xuất phát sớm để không bị trễ.',''],
-['Mục đích – dự định','-(으)려던 참이다','Đang định… thì (vừa đúng lúc)','마침 전화하려던 참이었어요.','Tôi cũng vừa định gọi điện đây.',''],
-['Mục đích – dự định','-(으)ㄹ까 하다','Đang tính, định (chưa chắc chắn)','주말에 등산이나 갈까 해요.','Cuối tuần tôi tính đi leo núi.',''],
-['Điều kiện','-(으)ㄹ 경우(에)','Trong trường hợp','비가 올 경우 행사는 취소됩니다.','Trường hợp trời mưa, sự kiện sẽ bị hủy.',''],
-['Điều kiện','-아/어야','Phải… thì mới','꾸준히 연습해야 실력이 는다.','Phải luyện đều đặn thì trình độ mới lên.',''],
-['Điều kiện','-거든','Nếu… thì (vế sau là mệnh lệnh, đề nghị, ý định)','도착하거든 연락해 주세요.','Tới nơi thì liên lạc cho tôi nhé.',''],
-['Điều kiện','-더라도','Cho dù… thì cũng','아무리 바쁘더라도 아침은 먹어야 한다.','Dù bận đến mấy cũng phải ăn sáng.',''],
-['Điều kiện','-다 보면','Cứ (làm mãi)… thì sẽ','매일 듣다 보면 귀가 트일 거예요.','Cứ nghe mỗi ngày thì tai sẽ quen.',''],
-['Điều kiện','-다가는','Cứ đà này… thì (kết quả xấu)','이렇게 늦게 자다가는 건강을 해칠 거야.','Cứ ngủ muộn thế này thì sẽ hại sức khỏe.',''],
-['Đối lập – nhượng bộ','-(으)ㄴ/는데도','Mặc dù… vẫn','약을 먹었는데도 열이 내리지 않는다.','Đã uống thuốc mà sốt vẫn không hạ.',''],
-['Đối lập – nhượng bộ','-는 반면(에)','Trái lại, ngược lại','이 집은 넓은 반면에 교통이 불편하다.','Căn nhà này rộng, ngược lại giao thông bất tiện.',''],
-['Đối lập – nhượng bộ','-(으)ㄹ 뿐만 아니라','Không những… mà còn','그 식당은 맛있을 뿐만 아니라 값도 싸다.','Quán đó không những ngon mà còn rẻ.',''],
-['Đối lập – nhượng bộ','-기는 하지만','…thì có… nhưng','힘들기는 하지만 보람이 있다.','Vất vả thì có vất vả nhưng đáng công.',''],
-['Đối lập – nhượng bộ','-는 대신(에)','Thay vì…; bù lại','오늘 일찍 퇴근하는 대신 내일 일찍 출근할게요.','Hôm nay về sớm, bù lại mai tôi sẽ đi làm sớm.',''],
-['Đối lập – nhượng bộ','-(ㄴ/는)다고 해도','Cho dù (có)…','지금 출발한다고 해도 제시간에 도착하기 어렵다.','Dù có xuất phát bây giờ cũng khó tới đúng giờ.',''],
-['Phỏng đoán','-나 보다 / -(으)ㄴ가 보다','Có vẻ, chắc là (dựa vào điều nhìn thấy)','불이 꺼져 있는 걸 보니 아무도 없나 보다.','Thấy đèn tắt, chắc là không có ai.','Không dùng cho bản thân người nói.'],
-['Phỏng đoán','-는 모양이다','Hình như (dựa vào quan sát)','표정을 보니 시험을 잘 본 모양이다.','Nhìn nét mặt thì hình như thi tốt.',''],
-['Phỏng đoán','-(으)ㄹ 텐데','Chắc là… (nên/vậy mà)','많이 피곤할 텐데 좀 쉬세요.','Chắc mệt lắm, nghỉ chút đi.',''],
-['Phỏng đoán','-(으)ㄹ지도 모르다','Không chừng, có thể','길이 막힐지도 모르니까 일찍 나가자.','Không chừng tắc đường, đi sớm thôi.',''],
-['Phỏng đoán','-는 듯하다','Dường như (văn viết)','경기가 조금씩 회복되는 듯하다.','Kinh tế dường như đang hồi phục dần.',''],
-['Phỏng đoán','-(으)ㄹ 리가 없다','Không lý nào','그 사람이 거짓말을 했을 리가 없다.','Không lý nào người đó nói dối.',''],
-['Thời điểm – trạng thái','-는 김에','Nhân tiện','시내에 나간 김에 책도 샀다.','Nhân tiện ra phố, tôi mua luôn sách.','Với việc đã xảy ra dùng -(으)ㄴ 김에.'],
-['Thời điểm – trạng thái','-는 대로','Ngay khi…; theo như','결과가 나오는 대로 알려 드리겠습니다.','Có kết quả là tôi sẽ báo ngay.',''],
-['Thời điểm – trạng thái','-자마자','Ngay sau khi','집에 도착하자마자 잠이 들었다.','Vừa về đến nhà là ngủ thiếp đi.',''],
-['Thời điểm – trạng thái','-(으)ㄴ 채(로)','Trong trạng thái giữ nguyên','창문을 연 채로 잠이 들었다.','Ngủ quên trong khi cửa sổ vẫn mở.',''],
-['Thời điểm – trạng thái','-아/어 놓다','Làm sẵn (giữ nguyên kết quả)','손님이 오기 전에 음식을 만들어 놓았다.','Đã nấu sẵn đồ ăn trước khi khách tới.',''],
-['Thời điểm – trạng thái','-았/었더니','Đã… thì (thấy kết quả)','아침에 운동을 했더니 하루 종일 상쾌했다.','Sáng tập thể dục nên cả ngày thấy sảng khoái.',''],
-['Thời điểm – trạng thái','-다가','Đang… thì (chuyển sang việc khác)','책을 읽다가 잠이 들었다.','Đang đọc sách thì ngủ quên.',''],
-['Thời điểm – trạng thái','-던','Hồi tưởng; việc đang dở','어제 먹던 빵이 어디 있지?','Cái bánh hôm qua ăn dở đâu rồi nhỉ?',''],
-['Mức độ – kết quả','-(으)ㄹ 정도로','Đến mức','눈물이 날 정도로 감동적이었다.','Cảm động đến mức rơi nước mắt.',''],
-['Mức độ – kết quả','-(으)ㄹ 만하다','Đáng để','이 책은 한 번쯤 읽어 볼 만하다.','Cuốn sách này đáng đọc thử một lần.',''],
-['Mức độ – kết quả','-기 마련이다','Lẽ đương nhiên sẽ','누구나 실수를 하기 마련이다.','Ai cũng mắc lỗi, đó là lẽ thường.','Gần nghĩa: -는 법이다.'],
-['Mức độ – kết quả','-(으)ㄹ 수밖에 없다','Đành phải; chắc chắn phải','막차가 끊겨서 택시를 탈 수밖에 없었다.','Hết chuyến cuối nên đành phải đi taxi.','Gần nghĩa: -지 않을 수 없다.'],
-['Mức độ – kết quả','-기 십상이다','Dễ (gặp điều xấu)','준비 없이 시작하면 실패하기 십상이다.','Bắt đầu mà không chuẩn bị thì dễ thất bại.','Gần nghĩa: -기 쉽다.'],
-['Mức độ – kết quả','-는 셈이다','Coi như là','열 명 중 아홉 명이 찬성했으니 거의 다 찬성한 셈이다.','Chín trên mười người tán thành, coi như gần như tất cả.',''],
-['Mức độ – kết quả','-(으)ㄹ 뻔하다','Suýt nữa','늦잠을 자서 비행기를 놓칠 뻔했다.','Ngủ quên nên suýt lỡ máy bay.',''],
-['Mức độ – kết quả','-고 말다','Rốt cuộc đã… (ngoài ý muốn)','참으려고 했지만 결국 울고 말았다.','Định kìm nén nhưng rốt cuộc đã khóc.',''],
-['Mức độ – kết quả','-게 되다','Trở nên; được/bị (do hoàn cảnh)','회사 일 때문에 서울로 이사하게 되었다.','Vì việc công ty mà tôi chuyển lên Seoul.',''],
-['Mức độ – kết quả','-(으)ㄹ 지경이다','Đến nông nỗi','너무 바빠서 밥 먹을 시간도 없을 지경이다.','Bận đến mức không có thời gian ăn.',''],
-['Văn viết 53–54','-에 따르면','Theo (nguồn)','조사 결과에 따르면 직장인의 절반이 운동을 하지 않는다.','Theo kết quả khảo sát, một nửa người đi làm không tập thể dục.',''],
-['Văn viết 53–54','-에 비해(서)','So với','작년에 비해 매출이 20% 증가했다.','So với năm ngoái, doanh thu tăng 20%.',''],
-['Văn viết 53–54','-는 데(에)','Trong việc, cho việc','독서는 사고력을 키우는 데 도움이 된다.','Đọc sách giúp ích cho việc phát triển tư duy.',''],
-['Văn viết 53–54','-(으)ㅁ에 따라','Theo (sự thay đổi)','기술이 발달함에 따라 생활이 편리해졌다.','Theo đà phát triển công nghệ, cuộc sống tiện lợi hơn.','']
-];
-
-const QZ=[
-{t:'Chọn ngữ pháp',s:'갑자기 비가 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 우산을 사야 했다.',o:['오는 바람에','오더라도','오고자','오도록'],e:'-는 바람에: vì việc bất ngờ nên kết quả không mong muốn.'},
-{t:'Chọn ngữ pháp',s:'시험 준비를 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 친구 생일 파티에 못 갔다.',o:['하느라고','하자마자','하더니','하다가는'],e:'-느라고: vì mải làm việc này nên không làm được việc khác.'},
-{t:'Chọn ngữ pháp',s:'선생님께서 자세히 설명해 주신 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 문제를 쉽게 풀 수 있었다.',o:['덕분에','탓에','대신에','채로'],e:'Kết quả tốt → 덕분에. 탓에 dùng cho kết quả xấu.'},
-{t:'Chọn ngữ pháp',s:'아무리 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 아침은 꼭 먹는 것이 좋다.',o:['바쁘더라도','바쁜 김에','바쁘길래','바쁜 덕분에'],e:'아무리 … -더라도: dù … đến mấy thì cũng.'},
-{t:'Chọn ngữ pháp',s:'창문을 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 잠이 들어서 감기에 걸렸다.',o:['연 채로','열자마자','열고자','열 만큼'],e:'-(으)ㄴ 채로: giữ nguyên trạng thái cửa sổ đang mở.'},
-{t:'Chọn ngữ pháp',s:'이 영화는 내용이 좋아서 한 번쯤 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;).',o:['볼 만하다','볼 뻔했다','보기 십상이다','볼 리가 없다'],e:'-(으)ㄹ 만하다: đáng để làm.'},
-{t:'Chọn ngữ pháp',s:'매일 꾸준히 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 실력이 늘 거예요.',o:['연습하다 보면','연습하는 탓에','연습하던','연습한 채로'],e:'-다 보면: cứ làm mãi thì sẽ có kết quả.'},
-{t:'Chọn ngữ pháp',s:'마트에 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 우유도 좀 사 와.',o:['가는 김에','가느라고','가는 바람에','가더니'],e:'-는 김에: nhân tiện làm việc này thì làm luôn việc kia.'},
-{t:'Chọn câu gần nghĩa',s:'누구나 나이가 들면 체력이 <u>약해지기 마련이다</u>.',o:['약해지는 법이다','약해질 뻔했다','약해질 리가 없다','약해지는 척한다'],e:'-기 마련이다 = -는 법이다: lẽ đương nhiên.'},
-{t:'Chọn câu gần nghĩa',s:'월급을 다 써 버려서 이번 달은 라면만 <u>먹을 수밖에 없다</u>.',o:['먹지 않을 수 없다','먹기로 했다','먹는 편이다','먹을 만하다'],e:'-(으)ㄹ 수밖에 없다 = -지 않을 수 없다: không còn cách nào khác.'},
-{t:'Chọn câu gần nghĩa',s:'회의가 <u>끝나자마자</u> 연락 드리겠습니다.',o:['끝나는 대로','끝나는 대신','끝나는 탓에','끝나는 김에'],e:'-는 대로 (tương lai) = -자마자: ngay khi.'},
-{t:'Chọn câu gần nghĩa',s:'이번 달 매출이 두 배로 늘었으니 목표를 <u>달성한 셈이다</u>.',o:['달성한 것과 마찬가지이다','달성할 리가 없다','달성하기 십상이다','달성할 뻔했다'],e:'-는 셈이다: coi như là, gần như bằng.'},
-{t:'Chọn câu gần nghĩa',s:'날씨가 <u>좋길래</u> 공원에 산책하러 나갔다.',o:['좋아서','좋은데도','좋더라도','좋도록'],e:'-길래: vì (thấy) … nên = -아/어서.'},
-{t:'Chọn câu gần nghĩa',s:'요즘 그 가수가 인기가 <u>많은 모양이다</u>.',o:['많은가 보다','많을 리가 없다','많기 마련이다','많은 척한다'],e:'-는 모양이다 ≈ -(으)ㄴ가 보다: phỏng đoán từ điều quan sát.'},
-{t:'Chọn câu gần nghĩa',s:'준비 없이 시작하면 <u>실패하기 십상이다</u>.',o:['실패하기 쉽다','실패할 리 없다','실패할 만하다','실패한 셈이다'],e:'-기 십상이다 = -기 쉽다.'},
-{t:'Từ vựng',s:'최근 1인 가구가 크게 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 편의점 도시락 매출도 늘고 있다.',o:['증가하면서','감소하면서','차지하면서','유지하면서'],e:'Doanh thu cũng tăng → hộ một người tăng: 증가하다.'},
-{t:'Từ vựng',s:'정부는 미세먼지 문제를 해결하기 위한 대책을 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;).',o:['마련했다','겪었다','비롯했다','의존했다'],e:'대책을 마련하다: xây dựng biện pháp.'},
-{t:'Từ vựng',s:'잠들기 전 스마트폰 사용은 수면에 나쁜 영향을 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 수 있다.',o:['미칠','줄일','차지할','극복할'],e:'영향을 미치다: gây ảnh hưởng.'},
-{t:'Từ vựng',s:'그는 어려운 환경을 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 결국 꿈을 이루었다.',o:['극복하고','배출하고','섭취하고','시행하고'],e:'어려움을 극복하다: vượt qua khó khăn.'},
-{t:'Từ vựng',s:'하루도 빠짐없이 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 운동을 했더니 건강이 좋아졌다.',o:['꾸준히','결코','차라리','비록'],e:'꾸준히: đều đặn, bền bỉ.'},
-{t:'Từ vựng',s:'약을 먹었는데 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) 증상이 더 심해졌다.',o:['오히려','마침','즉','반드시'],e:'오히려: trái lại (kết quả ngược mong đợi).'},
-{t:'Đọc hiểu',p:'최근 점심시간을 이용해 운동을 하는 직장인이 늘고 있다. 퇴근 후에는 피곤하거나 약속이 있어 운동할 시간을 내기 어렵기 때문이다. 짧은 시간이라도 꾸준히 운동하면 업무 집중력도 높아진다고 한다.',s:'Chọn nội dung giống với đoạn văn.',o:['점심시간에 운동하는 직장인이 많아지고 있다.','퇴근 후에 운동하는 직장인이 더 많다.','짧은 운동은 건강에 효과가 없다.','운동을 하면 업무 시간이 줄어든다.'],e:'Câu đầu: 직장인이 늘고 있다 = 많아지고 있다.'},
-{t:'Đọc hiểu',p:'카페에서 일회용 컵 대신 개인 컵을 사용하면 할인을 해 주는 곳이 많아졌다. 하지만 아직 이 제도를 모르는 사람이 많아 이용률은 높지 않다. 제도를 알리기 위한 노력이 더 필요하다.',s:'Chọn ý chính (중심 생각) của đoạn văn.',o:['개인 컵 할인 제도를 더 많이 알려야 한다.','카페에서 일회용 컵을 팔면 안 된다.','개인 컵은 가격이 너무 비싸다.','할인 제도를 없애야 한다.'],e:'Ý chính ở câu cuối: -기 위한 노력이 더 필요하다.'},
-{t:'Đọc hiểu',p:'번역기의 성능이 좋아지면서 외국어를 배울 필요가 없다고 말하는 사람들이 있다. 그러나 번역기는 문화적 맥락이나 말하는 사람의 감정까지 정확하게 전달하지 못하는 경우가 많다. 따라서 외국어 학습은 여전히 중요하다.',s:'Chọn ý chính (중심 생각) của đoạn văn.',o:['외국어 학습은 여전히 필요하다.','번역기를 사용하지 말아야 한다.','번역기의 성능은 좋아지지 않았다.','외국어는 문화와 관계가 없다.'],e:'Sau 따라서 là kết luận của tác giả.'}
-];
-
-const DIC=[
-['회의 자료는 내일 오전까지 보내 드릴게요.','Tài liệu họp tôi sẽ gửi trước sáng mai.',['회의 자료는 내일 오후까지 보내 드릴게요.','회의 자료는 오늘 오전까지 보내 드릴게요.','회의 자료를 내일 오전까지 보내 주세요.']],
-['주말에 비가 온다고 해서 등산 계획을 취소했어요.','Nghe nói cuối tuần mưa nên tôi hủy kế hoạch leo núi.',['주말에 비가 온다고 해서 등산 계획을 연기했어요.','주말에 눈이 온다고 해서 등산 계획을 취소했어요.','주말에 비가 와서 등산 계획을 취소했어요.']],
-['신청서를 작성하신 후에 이쪽 창구에 제출해 주세요.','Sau khi điền đơn, xin nộp ở quầy bên này.',['신청서를 작성하시기 전에 이쪽 창구에 제출해 주세요.','신청서를 작성하신 후에 저쪽 창구에 제출해 주세요.','신청서를 작성하신 후에 이메일로 제출해 주세요.']],
-['요즘 혼자 사는 사람들이 늘면서 소포장 상품이 인기를 끌고 있습니다.','Người sống một mình tăng nên hàng đóng gói nhỏ đang được ưa chuộng.',['요즘 혼자 사는 사람들이 줄면서 소포장 상품이 인기를 잃고 있습니다.','요즘 혼자 사는 사람들이 늘면서 대용량 상품이 인기를 끌고 있습니다.','요즘 가족과 사는 사람들이 늘면서 소포장 상품이 인기를 끌고 있습니다.']],
-['환불을 받으시려면 영수증을 꼭 가지고 오셔야 합니다.','Muốn hoàn tiền thì nhất định phải mang hóa đơn.',['교환을 받으시려면 영수증을 꼭 가지고 오셔야 합니다.','환불을 받으시려면 카드를 꼭 가지고 오셔야 합니다.','환불을 받으시려면 영수증이 없어도 됩니다.']],
-['지난번에 말씀드린 일정이 변경되어 다시 연락드렸습니다.','Lịch trình lần trước đã thay đổi nên tôi liên lạc lại.',['지난번에 말씀드린 일정이 취소되어 다시 연락드렸습니다.','다음번에 말씀드릴 일정이 변경되어 다시 연락드렸습니다.','지난번에 말씀드린 장소가 변경되어 다시 연락드렸습니다.']],
-['전문가들은 충분한 수면이 면역력을 높이는 데 도움이 된다고 말합니다.','Chuyên gia nói ngủ đủ giúp tăng sức đề kháng.',['전문가들은 충분한 운동이 면역력을 높이는 데 도움이 된다고 말합니다.','전문가들은 충분한 수면이 집중력을 높이는 데 도움이 된다고 말합니다.','전문가들은 부족한 수면이 면역력을 낮춘다고 말합니다.']],
-['도서관 이용 시간이 다음 달부터 밤 열 시까지로 연장됩니다.','Từ tháng sau giờ mở thư viện kéo dài đến 10 giờ tối.',['도서관 이용 시간이 이번 달부터 밤 열 시까지로 연장됩니다.','도서관 이용 시간이 다음 달부터 밤 아홉 시까지로 연장됩니다.','도서관 이용 시간이 다음 달부터 밤 열 시까지로 단축됩니다.']],
-['처음에는 어색했는데 지금은 동료들과 많이 친해졌어요.','Lúc đầu ngượng ngùng nhưng giờ đã thân với đồng nghiệp.',['처음에는 편했는데 지금은 동료들과 많이 어색해졌어요.','처음에는 어색했는데 지금은 친구들과 많이 친해졌어요.','처음부터 동료들과 많이 친했어요.']],
-['기후 변화로 인해 여름철 폭우가 점점 잦아지고 있습니다.','Do biến đổi khí hậu, mưa lớn mùa hè ngày càng thường xuyên.',['기후 변화로 인해 겨울철 폭설이 점점 잦아지고 있습니다.','기후 변화로 인해 여름철 폭우가 점점 줄어들고 있습니다.','기후 변화로 인해 여름철 가뭄이 점점 잦아지고 있습니다.']],
-['이번 행사는 지역 주민이라면 누구나 무료로 참여할 수 있습니다.','Cư dân địa phương ai cũng có thể tham gia miễn phí.',['이번 행사는 지역 주민만 유료로 참여할 수 있습니다.','이번 행사는 학생이라면 누구나 무료로 참여할 수 있습니다.','이번 행사는 지역 주민이라면 누구나 할인을 받을 수 있습니다.']],
-['택배가 아직 안 와서 배송 조회를 해 봤는데요.','Bưu kiện chưa tới nên tôi đã thử tra cứu vận chuyển.',['택배가 벌써 와서 배송 조회를 해 봤는데요.','택배가 아직 안 와서 고객 센터에 전화해 봤는데요.','택배를 아직 안 보내서 배송 조회를 해 봤는데요.']],
-['회사 근처로 이사를 하니까 출퇴근 시간이 많이 줄었어요.','Chuyển nhà gần công ty nên thời gian đi lại giảm nhiều.',['회사 근처로 이사를 하니까 출퇴근 시간이 많이 늘었어요.','학교 근처로 이사를 하니까 등하교 시간이 많이 줄었어요.','회사 근처로 이사를 하니까 생활비가 많이 줄었어요.']],
-['이 제품은 친환경 소재로 만들어져서 환경 오염을 줄일 수 있습니다.','Sản phẩm làm từ vật liệu thân thiện nên giảm ô nhiễm.',['이 제품은 친환경 소재로 만들어져서 가격이 저렴합니다.','이 제품은 재활용 소재로 만들어져서 환경 오염을 줄일 수 있습니다.','이 제품은 플라스틱으로 만들어져서 환경 오염을 일으킬 수 있습니다.']],
-['발표 준비를 하느라고 어젯밤에 거의 못 잤어요.','Vì mải chuẩn bị thuyết trình nên đêm qua gần như không ngủ.',['발표 준비를 하느라고 오늘 아침에 거의 못 먹었어요.','발표 준비를 다 해서 어젯밤에 푹 잤어요.','시험 준비를 하느라고 어젯밤에 거의 못 잤어요.']],
-['마라톤 대회에 참가하려면 이번 주까지 신청해야 한대요.','Nghe nói muốn tham gia giải marathon phải đăng ký trong tuần này.',['마라톤 대회에 참가하려면 다음 주까지 신청해야 한대요.','마라톤 대회를 구경하려면 이번 주까지 신청해야 한대요.','마라톤 대회에 참가하려면 이번 주까지 연습해야 한대요.']],
-['고객님, 죄송하지만 그 상품은 현재 품절입니다.','Thưa quý khách, xin lỗi, sản phẩm đó hiện đã hết hàng.',['고객님, 죄송하지만 그 상품은 현재 할인 중이 아닙니다.','고객님, 그 상품은 현재 재고가 많이 남아 있습니다.','고객님, 죄송하지만 그 상품은 내일 입고될 예정입니다.']],
-['면접을 볼 때는 자신의 경험을 구체적으로 말하는 것이 좋습니다.','Khi phỏng vấn nên nói cụ thể về kinh nghiệm của mình.',['면접을 볼 때는 자신의 경험을 간단하게 말하는 것이 좋습니다.','면접을 볼 때는 자신의 장점을 구체적으로 말하는 것이 좋습니다.','면접을 준비할 때는 다른 사람의 경험을 참고하는 것이 좋습니다.']]
-];
-
-const WP=[
-{n:'53 · Người đi làm chạy bộ',k:53,p:'다음은 ‘20~30대 직장인의 달리기 참여율’에 대한 자료이다. 이 내용을 200~300자의 글로 쓰시오.',d:['참여율: 2016년 12% → 2021년 21% → 2026년 34%','이유: 스트레스 해소 45%, 건강 관리 38%, 새로운 사람과의 만남 17%','전망: 2030년 40% 이상 예상'],f:'Số liệu là ví dụ do trang tự đặt để luyện viết.'},
-{n:'53 · Mua sắm trực tuyến',k:53,p:'다음은 ‘온라인 쇼핑 이용 금액 변화’에 대한 자료이다. 이 내용을 200~300자의 글로 쓰시오.',d:['이용 금액: 2015년 50조 원 → 2025년 200조 원','증가 원인: 스마트폰 보급, 빠른 배송 서비스','문제점: 포장 쓰레기 증가'],f:'Số liệu là ví dụ do trang tự đặt để luyện viết.'},
-{n:'54 · Học ngoại ngữ thời AI',k:54,p:'인공지능 번역기가 발달하면서 외국어를 배울 필요가 없다는 의견이 있다. 아래의 내용을 중심으로 자신의 생각을 600~700자로 쓰시오.',d:['외국어 학습이 여전히 필요한 이유는 무엇인가?','인공지능 번역기의 한계는 무엇인가?','앞으로 외국어 학습은 어떻게 해야 하는가?']},
-{n:'54 · Hộ gia đình một người',k:54,p:'최근 1인 가구가 빠르게 증가하고 있다. 아래의 내용을 중심으로 자신의 생각을 600~700자로 쓰시오.',d:['1인 가구가 증가하는 원인은 무엇인가?','1인 가구 증가로 생기는 문제는 무엇인가?','이를 해결하기 위한 방안은 무엇인가?']},
-{n:'54 · Sức mạnh của lời khen',k:54,p:'칭찬은 사람을 변화시키는 힘이 있다. 아래의 내용을 중심으로 자신의 생각을 600~700자로 쓰시오.',d:['칭찬의 긍정적인 효과는 무엇인가?','잘못된 칭찬은 어떤 문제를 일으키는가?','올바른 칭찬 방법은 무엇인가?']},
-{n:'54 · Cạnh tranh và phát triển',k:54,p:'현대 사회에서 경쟁은 피할 수 없다. 아래의 내용을 중심으로 자신의 생각을 600~700자로 쓰시오.',d:['경쟁의 긍정적인 면은 무엇인가?','지나친 경쟁의 문제점은 무엇인가?','바람직한 경쟁을 위해 필요한 것은 무엇인가?']},
-{n:'54 · Mạng xã hội',k:54,p:'SNS 사용이 일상생활의 일부가 되었다. 아래의 내용을 중심으로 자신의 생각을 600~700자로 쓰시오.',d:['SNS의 장점은 무엇인가?','SNS 사용으로 생기는 문제는 무엇인가?','SNS를 바람직하게 사용하는 방법은 무엇인가?']}
-];
-
-const P53=['○○에서 20~30대 성인 1,000명을 대상으로 ‘…’에 대해 조사하였다.','조사 결과, …은/는 2016년 12%에서 2026년 34%로 크게 증가한 것으로 나타났다.','10년 사이에 약 세 배 가까이 증가하였다.','이유로는 ‘…’이/가 45%로 가장 높았고, 이어서 ‘…’이/가 38%로 뒤를 이었다.','반면 ‘…’은/는 17%에 그쳤다.','이러한 변화의 원인으로는 첫째 …, 둘째 …을/를 들 수 있다.','이러한 추세가 계속된다면 2030년에는 …에 이를 것으로 전망된다.'];
-const P54=['[Mở bài] 최근 …에 대한 관심이 높아지고 있다.','[Mở bài] …은/는 우리 사회의 중요한 문제로 떠오르고 있다.','[Mở bài] 그렇다면 …은/는 왜 필요하며, 어떻게 해야 할까?','[Thân bài] 먼저 …이/가 필요한 이유는 다음과 같다.','[Thân bài] 첫째, … 둘째, … 마지막으로 …','[Thân bài] 물론 …(으)ㄴ/는 측면도 있다. 그러나 …','[Thân bài] 예를 들어 …(으)ㄴ/는 경우를 생각해 볼 수 있다.','[Thân bài] 이를 위해서는 무엇보다 …이/가 중요하다.','[Kết bài] 지금까지 …에 대해 살펴보았다.','[Kết bài] 따라서 개인과 사회가 함께 노력해야 할 것이다.'];
-const CONV=[['합니다 / 해요','한다'],['먹어요 / 먹습니다','먹는다'],['좋아요 / 좋습니다','좋다'],['학생이에요','학생이다'],['했어요','했다'],['할 거예요','할 것이다'],['해야 돼요','해야 한다'],['안 돼요','안 된다'],['하는 거예요','하는 것이다'],['그렇지 않아요?','그렇지 않은가?'],['저는 / 제 생각에는','나는 / 필자는 (hoặc lược bỏ chủ ngữ)']];
-
 
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -702,18 +576,22 @@ examIn.addEventListener('change',()=>{S.exam=examIn.value;save();renderPlan()});
 $('plan').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)S.plan[k]=1;else delete S.plan[k];save();renderPlan();renderProg()});
 $('planAll').addEventListener('click',()=>{showAll=!showAll;renderPlan()});
 
+const LTOTAL=()=>DIC.length*2+DLG.length;
 function renderProg(){
-  const kn=VALL.filter(w=>S.known[w.k]).length,gk=GR.filter(g=>S.gk[g[1]]).length,best=S.qbest||0,dr=Object.values(S.drafts).filter(x=>x&&x.trim()).length,pd=Object.keys(S.plan).length;
-  const rows=[['Từ vựng đã nhớ',kn,VALL.length],['Ngữ pháp đã học',gk,GR.length],['Trắc nghiệm, điểm cao nhất',best,QZ.length]];
+  const kn=VALL.filter(w=>S.known[w.k]).length,gk=GR.filter(g=>S.gk[g[1]]).length,dr=Object.values(S.drafts).filter(x=>x&&x.trim()).length,pd=Object.keys(S.plan).length;
+  const qok=Object.keys(S.qok).length,lok=Object.keys(S.lok).length,wq=Object.keys(S.wq).length,wl=Object.keys(S.wl).length;
+  const rows=[['Từ vựng đã nhớ',kn,VALL.length],['Ngữ pháp đã học',gk,GR.length],['Câu đọc đã làm đúng',Math.min(qok,QZ.length),QZ.length],['Câu nghe đã làm đúng',Math.min(lok,LTOTAL()),LTOTAL()]];
   $('prog').innerHTML=rows.map(r=>'<div style="margin-bottom:14px"><div class="row sb"><span>'+r[0]+'</span><b>'+r[1]+' / '+r[2]+'</b></div><div class="bar"><i style="width:'+Math.round(r[1]/r[2]*100)+'%"></i></div></div>').join('');
-  $('stats').innerHTML='<div class="stat"><b>'+pd+'</b>ngày đã ôn</div><div class="stat"><b>'+dr+'</b>bài viết nháp</div><div class="stat"><b>'+(S.lbest||0)+'/'+DIC.length+'</b>nghe, điểm cao nhất</div><div class="stat"><b>'+(S.sc.tot||'–')+'</b>điểm đề gần nhất</div>';
+  $('stats').innerHTML='<div class="stat"><b>'+pd+'</b>ngày đã ôn</div><div class="stat"><b>'+dr+'</b>bài viết nháp</div><div class="stat"><b>'+(wq+wl)+'</b>câu trong sổ lỗi sai</div><div class="stat"><b>'+(S.sc.tot||'–')+'</b>điểm đề gần nhất</div>';
   const t=today(),mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));
   let cnt=0;
   $('week').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map((n,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const y=!!S.plan[key(d)];if(y)cnt++;const now=key(d)===key(t);return'<div class="'+(y?'y':'')+(now?' n':'')+'"><i style="height:'+(y?100:30)+'%"></i>'+n+'</div>'}).join('');
   $('wkdone').textContent=cnt+'/7 ngày';
-  const T=[['tu-vung','t-pink','card','Từ vựng','어휘',kn+' / '+VALL.length+' từ đã nhớ'],['ngu-phap','t-peach','book','Ngữ pháp','문법',gk+' / '+GR.length+' mẫu đã học'],['doc','t-lav','read','Đọc · trắc nghiệm','읽기',QZ.length+' câu · cao nhất '+best],['nghe','t-mint','ear','Nghe · chọn đáp án','듣기',DIC.length+' câu · cao nhất '+(S.lbest||0)],['viet','t-sun','pen','Viết 51–54','쓰기',WP.length+' đề · '+dr+' bài nháp'],['ky-thi','t-sky','clock','Kỳ thi · tính điểm','시험','Đồng hồ đề, cấp độ']];
-  $('tiles').innerHTML=T.map(x=>'<a class="tile '+x[1]+'" href="#'+x[0]+'"><div class="top"><span class="ic">'+ic(x[2])+'</span><span class="tg ko">'+x[4]+'</span></div><h3>'+x[3]+'</h3><div class="row sb"><span class="m">'+x[5]+'</span>'+ic('arrow')+'</div></a>').join('');
+  const T=[['tu-vung','t-pink','card','Từ vựng','어휘',kn+' / '+VALL.length+' từ đã nhớ'],['ngu-phap','t-peach','book','Ngữ pháp','문법',gk+' / '+GR.length+' mẫu đã học'],['doc','t-lav','read','Đọc · trắc nghiệm','읽기',QZ.length+' câu · đúng '+Math.min(qok,QZ.length)],['nghe','t-mint','ear','Nghe · chọn đáp án','듣기',DLG.length+' hội thoại · '+DIC.length+' câu'],['viet','t-sun','pen','Viết 51–54','쓰기',WP.length+' đề có bài mẫu · '+dr+' nháp'],['ky-thi','t-sky','clock','Kỳ thi · tính điểm','시험','Đồng hồ đề, cấp độ']];
+  $('tiles').innerHTML=T.map(x=>'<a class="tile '+x[1]+'" href="#'+x[0]+'"><div class="top"><span class="ic">'+ic(x[2])+'</span><span class="tg ko">'+x[4]+'</span></div><h3>'+x[3]+'</h3><div class="row sb"><span class="m">'+x[5]+'</span>'+ic('arrow')+'</div></a>').join('')
+   +'<div class="tile t-err"><div class="top"><span class="ic">'+ic('redo')+'</span><span class="tg">'+(wq+wl)+' câu</span></div><h3>Sổ lỗi sai</h3><div class="row" style="gap:6px"><button class="chip" data-w="q"'+(wq?'':' disabled')+'>Đọc · '+wq+'</button><button class="chip" data-w="l"'+(wl?'':' disabled')+'>Nghe · '+wl+'</button></div></div>';
 }
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(b.dataset.w==='q'){qtype='wrong';startQuiz();location.hash='doc'}else{lmode='wrong';startL();location.hash='nghe'}});
 
 /* ---------- vocab ---------- */
 let vt='Tất cả',vi=0,flip=false,vdeck=[];
@@ -763,16 +641,24 @@ $('glist').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(
 $('glist').addEventListener('change',e=>{const i=e.target.dataset.gi;if(i===undefined)return;const f=GR[i][1];if(e.target.checked)S.gk[f]=1;else delete S.gk[f];save();renderGrammar();renderProg()});
 
 /* ---------- quiz ---------- */
-let qs=[],qi=0,qscore=0,qans=false,qtype='Tất cả';
-const QTYPES=['Tất cả',...new Set(QZ.map(q=>q.t))];
-function startQuiz(){qs=shuffle(QZ.filter(q=>qtype==='Tất cả'||q.t===qtype)).map(q=>({...q,o:shuffle(q.o.map((x,i)=>({x,ok:i===0})))}));qi=0;qscore=0;qans=false;renderQ()}
+const qk=q=>hash(q.s+'|'+(q.p||''));
+let qs=[],qi=0,qscore=0,qans=false,qtype='mix';
+const QTYPES=[...new Set(QZ.map(q=>q.t))];
+function startQuiz(){
+  let pool;
+  if(qtype==='mix')pool=shuffle(QZ).slice(0,15);
+  else if(qtype==='wrong')pool=shuffle(QZ.filter(q=>S.wq[qk(q)]));
+  else pool=shuffle(QZ.filter(q=>q.t===qtype));
+  qs=pool.map(q=>({...q,o:shuffle(q.o.map((x,i)=>({x,ok:i===0})))}));qi=0;qscore=0;qans=false;renderQ();
+}
 function renderQ(){
-  const el=$('quiz');
-  const head='<div class="chips" style="margin-bottom:16px">'+QTYPES.map(t=>'<button class="chip'+(t===qtype?' on':'')+'" data-q="'+t+'">'+t+'</button>').join('')+'</div>';
+  const el=$('quiz'),nw=Object.keys(S.wq).length;
+  const chips=[['mix','Ngẫu nhiên 15 câu'],...QTYPES.map(x=>[x,x]),['wrong','Ôn câu sai ('+nw+')']];
+  const head='<div class="chips" style="margin-bottom:16px">'+chips.map(c=>'<button class="chip'+(c[0]===qtype?' on':'')+(c[0]==='wrong'?'" style="color:var(--coral)':'')+'" data-q="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>';
+  if(!qs.length){el.innerHTML=head+'<p>'+(qtype==='wrong'?'Sổ lỗi sai đang trống. Câu nào làm sai sẽ tự được lưu vào đây.':'Chưa có câu hỏi.')+'</p>';return}
   if(qi>=qs.length){
     const pct=Math.round(qscore/qs.length*100);
-    if(qtype==='Tất cả'&&qscore>(S.qbest||0)){S.qbest=qscore;save();renderProg()}
-    el.innerHTML=head+'<p style="font-size:52px;font-weight:800;margin:0">'+qscore+' / '+qs.length+'</p><p>'+(pct>=80?'Rất tốt! Ngữ pháp đang về lại rồi.':pct>=50?'Ổn. Xem lại các nhóm ngữ pháp bạn sai.':'Chưa sao, hãy ôn mục Ngữ pháp rồi làm lại.')+'</p><button class="pri" id="qagain">Làm lại (xáo trộn)</button>';
+    el.innerHTML=head+'<p style="font-size:52px;font-weight:800;margin:0">'+qscore+' / '+qs.length+'</p><p>'+(qtype==='wrong'?'Câu làm đúng đã được xóa khỏi sổ lỗi sai.':pct>=80?'Rất tốt! Ngữ pháp đang về lại rồi.':pct>=50?'Ổn. Câu sai đã được lưu vào sổ lỗi sai.':'Chưa sao, câu sai đã được lưu lại để ôn.')+'</p><button class="pri" id="qagain">Làm lượt mới</button>';
     return;
   }
   const q=qs[qi];
@@ -784,51 +670,69 @@ $('quiz').addEventListener('click',e=>{
   if(b.id==='qagain'){startQuiz();return}
   if(b.id==='qnext'){qi++;qans=false;renderQ();return}
   if(b.dataset.o!==undefined&&!qans){
-    qans=true;const q=qs[qi],o=+b.dataset.o,ok=q.o[o].ok;if(ok)qscore++;
-    document.querySelectorAll('.opts button').forEach((x,i)=>{if(q.o[i].ok)x.classList.add('ok');else if(i===o)x.classList.add('no')});
-    $('qexp').innerHTML='<div class="exp"><b style="color:var('+(ok?'--ok':'--bad')+')">'+(ok?'Đúng!':'Chưa đúng.')+'</b> '+q.e+'</div><p><button class="pri" id="qnext">'+(qi+1<qs.length?'Câu tiếp →':'Xem kết quả')+'</button></p>';
+    qans=true;const q=qs[qi],o=+b.dataset.o,ok=q.o[o].ok,k=qk(q);if(ok)qscore++;
+    if(ok){S.qok[k]=1;delete S.wq[k]}else S.wq[k]=1;save();renderProg();
+    $('quiz').querySelectorAll('.opts button').forEach((x,i)=>{if(q.o[i].ok)x.classList.add('ok');else if(i===o)x.classList.add('no')});
+    $('qexp').innerHTML='<div class="exp"><b style="color:var('+(ok?'--ok':'--bad')+')">'+(ok?'Đúng!':'Chưa đúng, đã lưu vào sổ lỗi sai.')+'</b> '+q.e+'</div><p><button class="pri" id="qnext">'+(qi+1<qs.length?'Câu tiếp →':'Xem kết quả')+'</button></p>';
   }
 });
 
 /* ---------- listening ---------- */
-const LM=[['sent','Chọn câu vừa nghe'],['mean','Chọn nghĩa đúng']];
-let lmode='sent',lq=[],li=0,lsc=0,lans=false,lplays=0;
-function startL(){lq=shuffle(DIC.map((x,i)=>i));li=0;lsc=0;renderL()}
+const LM=[['dlg','Hội thoại như đề thi'],['sent','Chọn câu vừa nghe'],['mean','Chọn nghĩa đúng'],['wrong','Ôn câu sai']];
+let lmode='dlg',lq=[],li=0,lsc=0,lans=false,lplays=0,lcur=null;
+const ASK={sent:'Bạn vừa nghe câu nào?',mean:'Câu bạn vừa nghe có nghĩa là gì?'};
+function startL(){
+  if(lmode==='wrong')lq=shuffle(Object.keys(S.wl).map(k=>{const[m,i]=k.split(':');return{m,i:+i}}).filter(x=>(x.m==='dlg'?DLG:DIC)[x.i]));
+  else lq=shuffle((lmode==='dlg'?DLG:DIC).map((x,i)=>({m:lmode,i})));
+  li=0;lsc=0;renderL();
+}
+function sayLines(lines,r){
+  try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();
+    const vs=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang));
+    lines.forEach(([who,txt])=>{const u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';const v=who==='w'?vs[0]:(vs[1]||vs[0]);if(v)u.voice=v;u.pitch=who==='w'?1.25:.75;u.rate=r||1;speechSynthesis.speak(u)});
+  }catch(e){}
+}
 function renderL(){
-  $('lmodes').innerHTML=LM.map(m=>'<button class="chip'+(m[0]===lmode?' on':'')+'" data-m="'+m[0]+'">'+m[1]+'</button>').join('');
+  $('lmodes').innerHTML=LM.map(m=>'<button class="chip'+(m[0]===lmode?' on':'')+'" data-m="'+m[0]+'"'+(m[0]==='wrong'?' style="color:var(--coral)"':'')+'>'+m[1]+(m[0]==='wrong'?' ('+Object.keys(S.wl).length+')':'')+'</button>').join('');
   lans=false;lplays=0;$('lexp').innerHTML='';$('lplay').disabled=false;$('lplayt').textContent='Nghe';
+  if(!lq.length){$('lpos').textContent='';$('lbar').style.width='0';$('lask').textContent='';$('lopts').innerHTML='<p>Sổ lỗi sai phần nghe đang trống. Câu nào nghe sai sẽ tự được lưu vào đây.</p>';return}
   if(li>=lq.length){
-    if(lsc>(S.lbest||0)){S.lbest=lsc;save();renderProg()}
     $('lpos').textContent='Kết quả';$('lbar').style.width='100%';$('lask').textContent='';
-    $('lopts').innerHTML='<p style="font-size:48px;font-weight:800;margin:0">'+lsc+' / '+lq.length+'</p><p>'+(lsc>=lq.length*.8?'Tai bạn đang quen lại rất nhanh!':'Thử lại ở tốc độ Thường, rồi bật chế độ thi.')+'</p><p><button class="pri" id="lagain">Làm lại (xáo trộn)</button></p>';
+    $('lopts').innerHTML='<p style="font-size:48px;font-weight:800;margin:0">'+lsc+' / '+lq.length+'</p><p>'+(lsc>=lq.length*.8?'Tai bạn đang quen lại rất nhanh!':'Câu sai đã được lưu vào sổ lỗi sai. Thử lại rồi bật chế độ thi.')+'</p><p><button class="pri" id="lagain">Làm lượt mới</button></p>';
     return;
   }
-  const x=DIC[lq[li]];
+  const it=lq[li];lcur=it;
   $('lpos').textContent='Câu '+(li+1)+' / '+lq.length+' · đúng '+lsc;
   $('lbar').style.width=Math.round(li/lq.length*100)+'%';
-  let o;
-  if(lmode==='sent'){$('lask').textContent='Bạn vừa nghe câu nào?';o=shuffle([{x:x[0],ok:1},...x[2].map(s=>({x:s,ok:0}))])}
-  else{$('lask').textContent='Câu bạn vừa nghe có nghĩa là gì?';o=shuffle([{x:x[1],ok:1},...shuffle(DIC.filter(y=>y!==x)).slice(0,3).map(y=>({x:y[1],ok:0}))])}
-  lq.cur=o;
-  $('lopts').innerHTML=o.map((v,i)=>'<button data-l="'+i+'"'+(lmode==='mean'?' style="font-family:\'Be Vietnam Pro\',sans-serif"':'')+'>'+'①②③④'[i]+' '+v.x+'</button>').join('');
+  let o,ko=true;
+  if(it.m==='dlg'){const d=DLG[it.i];$('lask').innerHTML='<span class="ko">'+d.q+'</span>';o=shuffle(d.o.map((x,j)=>({x,ok:j===0})))}
+  else if(it.m==='sent'){const x=DIC[it.i];$('lask').textContent=ASK.sent;o=shuffle([{x:x[0],ok:1},...x[2].map(s=>({x:s,ok:0}))])}
+  else{const x=DIC[it.i];ko=false;$('lask').textContent=ASK.mean;o=shuffle([{x:x[1],ok:1},...shuffle(DIC.filter(y=>y!==x)).slice(0,3).map(y=>({x:y[1],ok:0}))])}
+  lcur.o=o;
+  $('lopts').innerHTML=o.map((v,j)=>'<button data-l="'+j+'"'+(ko?'':' style="font-family:\'Be Vietnam Pro\',sans-serif"')+'>'+'①②③④'[j]+' '+v.x+'</button>').join('');
 }
 $('lmodes').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;lmode=m;startL()});
 $('lplay').addEventListener('click',()=>{
-  if(li>=lq.length)return;
+  if(!lcur||li>=lq.length)return;
   if($('lexam').checked&&!lans&&lplays>=1)return;
-  say(DIC[lq[li]][0],+$('drate').value);lplays++;$('lask').textContent=lmode==='sent'?'Bạn vừa nghe câu nào?':'Câu bạn vừa nghe có nghĩa là gì?';
+  const r=+$('drate').value;
+  if(lcur.m==='dlg')sayLines(DLG[lcur.i].l,r);else say(DIC[lcur.i][0],r);
+  lplays++;
   if($('lexam').checked&&!lans){$('lplay').disabled=true;$('lplayt').textContent='Đã nghe 1 lần'}else $('lplayt').textContent='Nghe lại';
 });
 $('lopts').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='lagain'){startL();return}
   if(b.dataset.l===undefined||lans)return;
-  if(!lplays){$('lask').textContent='Bấm Nghe trước khi chọn nhé.';return}
-  lans=true;const o=lq.cur,k=+b.dataset.l,ok=!!o[k].ok;if(ok)lsc++;
+  if(!lplays){$('lexp').innerHTML='<p class="small" style="color:var(--bad)">Bấm Nghe trước khi chọn nhé.</p>';return}
+  lans=true;const o=lcur.o,k=+b.dataset.l,ok=!!o[k].ok,key2=lcur.m+':'+lcur.i;if(ok)lsc++;
+  if(ok){S.lok[key2]=1;delete S.wl[key2]}else S.wl[key2]=1;save();renderProg();
   $('lopts').querySelectorAll('button').forEach((y,i)=>{if(o[i].ok)y.classList.add('ok');else if(i===k)y.classList.add('no')});
-  const x=DIC[lq[li]];
   $('lplay').disabled=false;$('lplayt').textContent='Nghe lại';
-  $('lexp').innerHTML='<div class="exp"><b style="color:var('+(ok?'--ok':'--bad')+')">'+(ok?'Đúng!':'Chưa đúng.')+'</b><div class="ko" style="font-size:18px;margin-top:4px">'+x[0]+'</div><div class="small mute">'+x[1]+'</div></div><p><button class="pri" id="lnext">'+(li+1<lq.length?'Câu tiếp →':'Xem kết quả')+'</button></p>';
+  let tr;
+  if(lcur.m==='dlg'){const d=DLG[lcur.i];tr=d.l.map(([w,x])=>'<div class="ko" style="font-size:17px"><b>'+(w==='w'?'여자':'남자')+':</b> '+x+'</div>').join('')+'<div class="small mute" style="margin-top:4px">'+d.v+'</div>'}
+  else{const x=DIC[lcur.i];tr='<div class="ko" style="font-size:18px">'+x[0]+'</div><div class="small mute">'+x[1]+'</div>'}
+  $('lexp').innerHTML='<div class="exp"><b style="color:var('+(ok?'--ok':'--bad')+')">'+(ok?'Đúng!':'Chưa đúng, đã lưu vào sổ lỗi sai.')+'</b><div style="margin-top:6px">'+tr+'</div></div><p><button class="pri" id="lnext">'+(li+1<lq.length?'Câu tiếp →':'Xem kết quả')+'</button></p>';
 });
 $('lexp').addEventListener('click',e=>{if(e.target.closest('#lnext')){li++;renderL()}});
 
@@ -843,6 +747,7 @@ function setW(){
   const w=WP[+$('wp').value];
   $('wprompt').innerHTML='<p class="ko" style="font-weight:700;margin-top:0">'+w.p+'</p><ul class="ko" style="margin-bottom:0">'+w.d.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+(w.f?'<p class="small mute" style="margin:6px 0 0">'+w.f+'</p>':'');
   wtot=w.k===53?15*60:35*60;wsec=wtot;clearInterval(wrun);wrun=null;$('wstart').textContent='Bắt đầu';$('wt').textContent=fmt(wsec);
+  $('wans').open=false;$('wanst').textContent=w.a||'';$('wansn').textContent=w.a?('Bài mẫu do trang tự soạn, khoảng '+w.a.replace(/\n/g,'').length+' chữ. Học cách triển khai ý và câu nối, không cần học thuộc nguyên văn.'):'';
   $('wtext').value=S.drafts[w.n]||'';
   $('wrange').textContent=w.k===53?'Mục tiêu 200–300 chữ · gợi ý 15 phút':'Mục tiêu 600–700 chữ · gợi ý 35 phút';
   countW();
@@ -912,9 +817,9 @@ $('bconf').addEventListener('click',e=>{
   if(b.id==='bno'){$('bconf').innerHTML='';return}
   if(b.id!=='byes')return;
   const o=dec($('bconf').dataset.code);
-  S=o;S.known=S.known||{};S.gk=S.gk||{};S.plan=S.plan||{};S.drafts=S.drafts||{};S.sc=S.sc||{};save();
+  S=o;fixS();save();
   examIn.value=S.exam||'2027-01-17';['s1','s2','s3'].forEach(i=>$(i).value=S.sc[i]||'');
-  renderPlan();renderVocab();renderGrammar();setW();calc();renderProg();
+  renderPlan();renderVocab();renderGrammar();setW();calc();startQuiz();startL();renderProg();
   $('bin').value='';$('bconf').innerHTML='<span style="color:var(--ok);font-weight:600">Đã khôi phục tiến độ.</span>';
 });
 
@@ -932,8 +837,8 @@ const place=()=>{if(mq.matches)$('aslot').append(asd);else document.querySelecto
 place();mq.addEventListener?.('change',place);
 
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({lmode,lq:lq.slice(),li,lsc}));
-const boot=d=>{if(d&&Array.isArray(d.lq)&&d.lq.length===DIC.length){lmode=d.lmode==='mean'?'mean':'sent';lq=d.lq;li=d.li|0;lsc=d.lsc|0;renderL()}else startL()};
+hot?.snapshot?.(()=>({lmode}));
+const boot=d=>{if(d&&LM.some(m=>m[0]===d.lmode))lmode=d.lmode;startL()};
 
 renderPlan();renderProg();renderVocab();renderGrammar();startQuiz();setW();renderEP();eReset();calc();route();
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
